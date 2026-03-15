@@ -1,0 +1,105 @@
+.sidebar {
+  width: 300px; flex-shrink: 0;
+  background: var(--bg-surface);
+  border-right: 1px solid var(--border);
+  display: flex; flex-direction: column;
+  height: 100vh; overflow: hidden;
+  position: relative;
+}
+.sidebar::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 1px;
+  background: linear-gradient(90deg, transparent, var(--accent), transparent);
+}
+
+.sidebar-header {
+  padding: 18px 16px 14px;
+  display: flex; align-items: center; justify-content: space-between;
+  border-bottom: 1px solid var(--border); flex-shrink: 0;
+}
+.sidebar-logo { display: flex; align-items: center; gap: 8px; }
+.sidebar-logo-icon {
+  width: 30px; height: 30px; border-radius: 10px; background: var(--accent);
+  display: flex; align-items: center; justify-content: center; font-size: 15px;
+}
+.sidebar-logo-text { font-family: var(--font-display); font-size: 15px; font-weight: 700; color: var(--text-primary); }
+.sidebar-logo-text span { color: var(--accent); }
+
+.sidebar-header-actions { display: flex; align-items: center; gap: 8px; }
+
+.notif-bubble {
+  background: var(--red); color: #fff;
+  font-size: 10px; font-weight: 700;
+  padding: 2px 7px; border-radius: 12px; cursor: pointer;
+  min-width: 20px; text-align: center;
+}
+
+.sidebar-icon-btn {
+  width: 30px; height: 30px; border-radius: var(--r-sm);
+  background: transparent; border: 1px solid var(--border);
+  cursor: pointer; color: var(--text-secondary);
+  display: flex; align-items: center; justify-content: center;
+  transition: all 0.15s;
+}
+.sidebar-icon-btn:hover { background: var(--bg-elevated); color: var(--text-primary); }
+
+.sidebar-search {
+  margin: 12px;
+  display: flex; align-items: center; gap: 8px;
+  background: var(--bg-card); border: 1px solid var(--border);
+  padding: 9px 12px; border-radius: var(--r-lg); flex-shrink: 0;
+}
+.sidebar-search:focus-within { border-color: var(--accent); }
+.sidebar-search input { background: transparent; border: none; outline: none; color: var(--text-primary); font-size: 13px; flex: 1; }
+.sidebar-search input::placeholder { color: var(--text-muted); }
+.clear-search { background: none; border: none; color: var(--text-muted); cursor: pointer; font-size: 12px; padding: 0; }
+
+.sidebar-tabs {
+  display: flex; gap: 4px; padding: 0 12px 10px;
+  flex-shrink: 0;
+}
+.tab-btn {
+  flex: 1; padding: 7px; border-radius: var(--r-md);
+  background: transparent; border: 1px solid var(--border);
+  color: var(--text-secondary); font-size: 12px; font-weight: 500;
+  cursor: pointer; transition: all 0.15s;
+  display: flex; align-items: center; justify-content: center; gap: 6px;
+  font-family: var(--font-body);
+}
+.tab-btn.active { background: var(--accent-dim); color: var(--accent); border-color: rgba(124,107,255,0.3); }
+.tab-btn:hover:not(.active) { background: var(--bg-elevated); }
+.tab-count {
+  background: var(--bg-elevated); color: var(--text-muted);
+  font-size: 10px; padding: 1px 5px; border-radius: 8px;
+}
+.online-count { background: var(--accent2-dim); color: var(--accent2); }
+
+.sidebar-list { flex: 1; overflow-y: auto; }
+.list-section-label { padding: 8px 16px 4px; font-size: 10px; font-weight: 600; letter-spacing: 0.08em; color: var(--text-muted); text-transform: uppercase; }
+
+.contact-item {
+  display: flex; align-items: center; gap: 11px;
+  padding: 11px 14px; cursor: pointer; transition: background 0.1s;
+}
+.contact-item:hover  { background: var(--bg-elevated); }
+.contact-item.active { background: var(--accent-dim); }
+
+.contact-av-wrap { position: relative; flex-shrink: 0; }
+.contact-av-wrap .online-dot {
+  position: absolute; bottom: -1px; right: -1px;
+}
+
+.contact-info { flex: 1; min-width: 0; }
+.contact-name-row { display: flex; justify-content: space-between; align-items: center; }
+.contact-name { font-size: 13px; font-weight: 500; color: var(--text-primary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.contact-time { font-size: 10px; color: var(--text-muted); flex-shrink: 0; margin-left: 6px; }
+.contact-preview { font-size: 12px; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 2px; }
+
+.sidebar-me {
+  padding: 12px 14px;
+  border-top: 1px solid var(--border);
+  display: flex; align-items: center; gap: 10px;
+  flex-shrink: 0;
+}
+.me-info { flex: 1; }
+.me-name { font-size: 13px; font-weight: 500; color: var(--text-primary); }
+.me-status { font-size: 11px; color: var(--accent2); }

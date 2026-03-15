@@ -1,0 +1,19 @@
+import { useState, useCallback } from 'react';
+
+const useToast = () => {
+  const [toasts, setToasts] = useState([]);
+
+  const showToast = useCallback((message, type = 'info') => {
+    const id = Date.now();
+    setToasts((p) => [...p, { id, message, type }]);
+    setTimeout(() => setToasts((p) => p.filter((t) => t.id !== id)), 3500);
+  }, []);
+
+  const removeToast = useCallback((id) => {
+    setToasts((p) => p.filter((t) => t.id !== id));
+  }, []);
+
+  return { toasts, showToast, removeToast };
+};
+
+export default useToast;
